@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AetherOne — Minimal AI/SaaS Landing Page</title>
+  <meta name="csrf_token" content="">
+  <meta name="description" content="Clean HTML/CSS/JS landing page with a mobile dropdown menu, styled contact form, and synced dark/light theme." />
+  <meta name="robots" content="index,follow" />
+  <meta name="author" content="AetherOne Studio" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AetherOne — Minimal HTML Landing Page Template" />
+  <meta property="og:description" content="Responsive, accessible, SEO-optimized HTML template with dark/light mode, pricing, and Gumroad-ready docs." />
+  <meta property="og:image" content="assets/img/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:description" content="Launch faster with a clean, responsive, SEO-ready landing page." />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0b0b0d" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  
+  <!-- JSON-LD Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "AetherOne",
+    "description": "Minimal AI/SaaS landing page template with dark/light mode, contact form, and modern design.",
+    "url": "https://aetherlab.gumroad.com/l/aetherone",
+    "applicationCategory": "WebApplication",
+    "offers": {
+      "@type": "Offer",
+      "price": "39",
+      "priceCurrency": "USD"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "5",
+      "ratingCount": "100"
+    }
+  }
+  </script>
+
+  <!-- FAQ Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Do I need a build tool?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Open index.html and you are done."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use it commercially?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. See the license inside the package."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does it support dark mode?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes—automatic + manual switch."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <script id="theme-init">
+    document.documentElement.classList.add('theme-init');
+    (function () {
+      try {
+        var stored = localStorage.getItem('theme');
+        var theme = stored ? stored
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.style.colorScheme = theme;
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme',
+          (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+      }
+    })();
+    window.addEventListener('load', function () {
+      document.documentElement.classList.remove('theme-init');
+    });
+  </script>
+  <link rel="stylesheet" href="assets/css/aether.css" />
+  <link rel="canonical" href="https://aetherlab.gumroad.com/l/aetherone" />
+  <meta name="keywords" content="HTML landing page, responsive template, SaaS, indie dev, dark mode, contact form, clean code, gumroad, minimal design" />
+</head>
+
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#" aria-label="AetherOne Home">AetherOne</a>
+
+      <nav id="site-nav" aria-label="Main navigation">
+        <ul id="site-nav-list">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#usecases">Use cases</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="controls">
+        <button class="btn-icon" id="btn-theme" aria-label="Toggle theme" aria-pressed="false">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <title>Sun Icon</title>
+            <circle cx="12" cy="12" r="5" />
+            <path d="M12 1v3M12 20v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M1 12h3M20 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12" />
+          </svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <title>Moon Icon</title>
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+          </svg>
+        </button>
+
+        <button class="btn-icon nav-toggle" id="nav-toggle" aria-controls="mobile-panel" aria-expanded="false">
+          <svg class="icon icon-bars" viewBox="0 0 24 24" aria-hidden="true">
+            <title>Menu Icon</title>
+            <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" />
+          </svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true">
+            <title>Close Icon</title>
+            <path d="M6 6l12 12M18 6l-12 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="mobile-panel" id="mobile-panel" hidden>
+        <ul class="mobile-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#usecases">Use cases</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a class="btn btn-primary w-full" href="#pricing">Get template</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="hero">
+      <div class="container hero-inner">
+        <h1>Launch faster with a minimalist, premium landing page.</h1>
+        <p><strong>AetherOne</strong> is a clean HTML/CSS/JS template with a working PHP contact form, structured SEO, and a refined light/dark design system.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#pricing">Get AetherOne</a>
+          <a class="btn btn-ghost" href="#features">See features</a>
+        </div>
+        <p class="seo-desc">
+          <strong>AetherOne</strong> is a lightweight, responsive, and SEO-optimized landing page template built with clean HTML, CSS, and JS. Perfect for creators, startups, and indie developers.
+        </p>
+        <div class="badges">
+          <span class="badge">A11y</span>
+          <span class="badge">SEO</span>
+          <span class="badge">Performance</span>
+          <span class="badge">Security</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container section-inner">
+        <h2>Features</h2>
+        <ul class="grid">
+          <li><strong>Lightweight.</strong> No frameworks, instant render.</li>
+          <li><strong>Accessible.</strong> Semantics, focus states, skip link.</li>
+          <li><strong>SEO-ready.</strong> OG tags, Product + FAQ schema.</li>
+          <li><strong>Dark/Light.</strong> System-aware + manual toggle.</li>
+          <li><strong>Responsive.</strong> Desktop, tablet, and mobile.</li>
+          <li><strong>Ready to sell.</strong> Gumroad listing docs included.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="usecases" class="section">
+      <div class="container section-inner">
+        <h2>Use cases</h2>
+        <div class="cards">
+          <article>
+            <h3>SaaS landing</h3>
+            <p>Fast MVP pages with pricing and FAQs.</p>
+          </article>
+          <article>
+            <h3>Digital products</h3>
+            <p>Templates, icons, starter kits—ready to ship.</p>
+          </article>
+          <article>
+            <h3>Portfolio</h3>
+            <p>A minimal one-page layout with a contact form - ideal for simple portfolios or introductions</p>
+          </article>
+          <article>
+            <h3>Pre-launch / Waitlist</h3>
+            <p>Announce your product and collect interest using the built-in contact form.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <div class="container section-inner">
+        <div class="pricing-head">
+          <h2>Pricing</h2>
+          <div class="billing-toggle" role="group" aria-label="Billing period">
+            <span>Monthly</span>
+            <label class="switch">
+              <input type="checkbox" id="billing-toggle" aria-label="Toggle annual billing">
+              <span class="slider" aria-hidden="true"></span>
+            </label>
+            <span>Annual <em class="save">save 20%</em></span>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <h3>Standard</h3>
+            <p class="kicker">For quick projects</p>
+            <p class="price">
+              <span class="currency">$</span>
+              <span class="value" data-m="19" data-y="182">19</span>
+              <span class="per">/mo</span>
+            </p>
+            <ul class="list">
+              <li>Single project license</li>
+              <li>Free updates</li>
+              <li>Email support</li>
+            </ul>
+            <a class="btn btn-primary w-full" href="#">Buy Standard</a>
+          </article>
+
+          <article class="price-card featured" aria-label="Most popular plan">
+            <div class="badge-top">Most popular</div>
+            <h3>Pro</h3>
+            <p class="kicker">Best for indie makers</p>
+            <p class="price">
+              <span class="currency">$</span>
+              <span class="value" data-m="39" data-y="374">39</span>
+              <span class="per">/mo</span>
+            </p>
+            <ul class="list">
+              <li>Unlimited projects</li>
+              <li>Free updates</li>
+              <li>Priority support</li>
+            </ul>
+            <a class="btn btn-primary w-full" href="#">Buy Pro</a>
+          </article>
+
+          <article class="price-card">
+            <h3>Team</h3>
+            <p class="kicker">For small companies</p>
+            <p class="price">
+              <span class="currency">$</span>
+              <span class="value" data-m="79" data-y="758">79</span>
+              <span class="per">/mo</span>
+            </p>
+            <ul class="list">
+              <li>Up to 5 seats</li>
+              <li>Extended license</li>
+              <li>Priority support</li>
+            </ul>
+            <a class="btn btn-primary w-full" href="#">Buy Team</a>
+          </article>
+        </div>
+
+        <p class="note">All prices are in USD. VAT may apply at checkout.</p>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="container section-inner">
+        <h2>FAQ</h2>
+        <details>
+          <summary>Do I need a build tool?</summary>
+          <p>No. Open index.html and you are done.</p>
+        </details>
+        <details>
+          <summary>Can I use it commercially?</summary>
+          <p>Yes. See the license inside the package.</p>
+        </details>
+        <details>
+          <summary>Does it support dark mode?</summary>
+          <p>Yes—automatic + manual switch.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container section-inner">
+        <h2>Contact</h2>
+        <form class="contact-form" id="contact-form" method="POST" action="./contact.php" novalidate>
+          <input type="hidden" name="csrf_token" id="csrf_token" />
+          <input type="text" name="website" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;" />
+          <div class="row">
+            <label>Full name
+              <input type="text" name="name" required autocomplete="name" maxlength="80" />
+            </label>
+            <label>Email
+              <input type="email" name="email" required autocomplete="email" />
+            </label>
+          </div>
+          <label>Subject
+            <input type="text" name="subject" maxlength="120" />
+          </label>
+          <label>Message
+            <textarea name="message" rows="5" required autocomplete="off" maxlength="2000"></textarea>
+          </label>
+          <button class="btn btn-primary" type="submit">Send</button>
+          <p class="form-message" style="display:none;"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> AetherOne. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <button id="scrollTop" aria-label="Scroll to top">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <title>Scroll to Top</title>
+      <path d="M18 15l-6-6-6 6" />
+    </svg>
+  </button>
+
+  <script src="assets/js/aether.js" defer></script>
+</body>
+</html>
